@@ -1,27 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
-    <data name="Ok" xml:space="preserve">
-    <value>Ok</value>
-  </data>
-    <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
     <data name="InternalServerError" xml:space="preserve">
-    <value>Internal Server Error</value>
-  </data>
-  <data name="FieldNotFound" xml:space="preserve">
-    <value>Field not found.</value>
-  </data>
-  <data name="UnexpectedErrorUpdatingField" xml:space="preserve">
-    <value>An unexpected error occurred while updating the field.</value>
-  </data>
-  <data name="DeviceAlreadyExists" xml:space="preserve">
-    <value>A device with this MAC address already exists.</value>
-  </data>
-  <data name="UnexpectedErrorCreatingDevice" xml:space="preserve">
-    <value>An unexpected error occurred while creating the device.</value>
-  </data>
-  <data name="UnexpectedErrorUpdatingDevice" xml:space="preserve">
-    <value>An unexpected error occurred while updating the device.</value>
-  </data>
+        <value>Internal Server Error</value>
+    </data>
+    <data name="DealerCreated" xml:space="preserve">
+        <value>Dealer created successfully.</value>
+    </data>
+    <data name="Ok" xml:space="preserve">
+        <value>Ok</value>
+    </data>
+    <data name="Cancel" xml:space="preserve">
+        <value>Cancel</value>
+    </data>
 </root>

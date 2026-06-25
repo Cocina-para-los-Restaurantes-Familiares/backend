@@ -6,6 +6,7 @@ using U202222275.Platform.Dealership.Domain.Model.Queries;
 using U202222275.Platform.Dealership.Interfaces.REST.Resources;
 using U202222275.Platform.Dealership.Interfaces.REST.Transform;
 using U202222275.Platform.Shared.Resources;
+using U202222275.Platform.Shared.Resources.Errors;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace U202222275.Platform.Dealership.Interfaces.REST;
@@ -15,7 +16,8 @@ namespace U202222275.Platform.Dealership.Interfaces.REST;
 /// </summary>
 /// <param name="dealerCommandService">The dealer command service.</param>
 /// <param name="dealerQueryService">The dealer query service.</param>
-/// <param name="localizer">The localizer for common messages.</param>
+/// <param name="commonLocalizer">The localizer for common messages.</param>
+/// <param name="errorLocalizer">The localizer for error messages.</param>
 /// <param name="logger">The logger.</param>
 /// <remarks>
 /// Author: Guillermo Howard Robles - u202222275
@@ -27,7 +29,8 @@ namespace U202222275.Platform.Dealership.Interfaces.REST;
 public class DealersController(
     IDealerCommandService dealerCommandService,
     IDealerQueryService dealerQueryService,
-    IStringLocalizer<CommonMessages> localizer,
+    IStringLocalizer<CommonMessages> commonLocalizer,
+    IStringLocalizer<ErrorMessages> errorLocalizer,
     ILogger<DealersController> logger)
     : ControllerBase
 {
@@ -52,7 +55,8 @@ public class DealersController(
             return ActionResultFromCreateDealerResultAssembler.ToActionResultFromCreateDealerResult(
                 result,
                 this,
-                localizer,
+                commonLocalizer,
+                errorLocalizer,
                 nameof(GetDealerById));
         }
         catch (ArgumentException ex)
@@ -64,7 +68,7 @@ public class DealersController(
         {
             logger.LogError(ex, "Unexpected error while creating dealer");
             return Problem(
-                title: localizer["InternalServerError"].Value,
+                title: commonLocalizer["InternalServerError"].Value,
                 detail: "An unexpected error occurred while creating the dealer.",
                 statusCode: StatusCodes.Status500InternalServerError);
         }
@@ -90,7 +94,7 @@ public class DealersController(
         {
             logger.LogError(ex, "Unexpected error while retrieving dealer with id {DealerId}", id);
             return Problem(
-                title: localizer["InternalServerError"].Value,
+                title: commonLocalizer["InternalServerError"].Value,
                 detail: "An unexpected error occurred while retrieving the dealer.",
                 statusCode: StatusCodes.Status500InternalServerError);
         }
@@ -112,7 +116,7 @@ public class DealersController(
         {
             logger.LogError(ex, "Unexpected error while retrieving all dealers");
             return Problem(
-                title: localizer["InternalServerError"].Value,
+                title: commonLocalizer["InternalServerError"].Value,
                 detail: "An unexpected error occurred while retrieving dealers.",
                 statusCode: StatusCodes.Status500InternalServerError);
         }

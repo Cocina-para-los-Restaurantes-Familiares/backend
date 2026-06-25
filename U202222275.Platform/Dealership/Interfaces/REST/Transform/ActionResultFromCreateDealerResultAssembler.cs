@@ -4,6 +4,7 @@ using U202222275.Platform.Dealership.Application.Errors;
 using U202222275.Platform.Dealership.Domain.Model.Aggregates;
 using U202222275.Platform.Shared.Application.Model;
 using U202222275.Platform.Shared.Resources;
+using U202222275.Platform.Shared.Resources.Errors;
 
 namespace U202222275.Platform.Dealership.Interfaces.REST.Transform;
 
@@ -18,7 +19,8 @@ public static class ActionResultFromCreateDealerResultAssembler
     public static ActionResult ToActionResultFromCreateDealerResult(
         Result<Dealer> result,
         ControllerBase controller,
-        IStringLocalizer<CommonMessages> localizer,
+        IStringLocalizer<CommonMessages> commonLocalizer,
+        IStringLocalizer<ErrorMessages> errorLocalizer,
         string getDealerByIdActionName)
     {
         if (result.IsSuccess)
@@ -31,12 +33,20 @@ public static class ActionResultFromCreateDealerResultAssembler
 
         return result.Error switch
         {
-            CreateDealerError.DuplicateContact => controller.Conflict(new { error = result.Message }),
-            CreateDealerError.DuplicateCompany => controller.Conflict(new { error = result.Message }),
-            CreateDealerError.InvalidEmail => controller.BadRequest(new { error = result.Message }),
-            CreateDealerError.InvalidPhone => controller.BadRequest(new { error = result.Message }),
+            CreateDealerError.DuplicateContact =>
+                controller.Conflict(new { error = errorLocalizer["Dealer.DuplicateContact"].Value }),
+
+            CreateDealerError.DuplicateCompany =>
+                controller.Conflict(new { error = errorLocalizer["Dealer.DuplicateCompany"].Value }),
+
+            CreateDealerError.InvalidEmail =>
+                controller.BadRequest(new { error = errorLocalizer["Dealer.InvalidEmail"].Value }),
+
+            CreateDealerError.InvalidPhone =>
+                controller.BadRequest(new { error = errorLocalizer["Dealer.InvalidPhone"].Value }),
+
             _ => controller.Problem(
-                title: localizer["InternalServerError"].Value,
+                title: commonLocalizer["InternalServerError"].Value,
                 detail: result.Message,
                 statusCode: StatusCodes.Status500InternalServerError)
         };

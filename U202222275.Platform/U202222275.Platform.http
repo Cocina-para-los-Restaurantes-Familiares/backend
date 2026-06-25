@@ -1,0 +1,6 @@
+@U202222275.Platform_HostAddress = http://localhost:5265
+
+GET {{U202222275.Platform_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
